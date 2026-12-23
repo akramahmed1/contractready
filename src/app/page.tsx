@@ -1,53 +1,33 @@
 import Link from "next/link";
 import type { Metadata } from "next";
+import { logEvent } from "@/lib/analytics";
 
 export const metadata: Metadata = {
-  title: "ContractReady | From zero to contract-ready",
+  title: "BidReceipt | Every bid decision comes with receipts",
   description:
-    "SAM.gov registration is free. ContractReady sells the shortcut: step-by-step registration training, bid kits, and written guidance for US small businesses bidding on government contracts.",
+    "Free federal award ledger and eligibility evidence checker, plus a $499 flat-fee evidence packet per solicitation and $79 per month monitoring. BidReceipt is not a government agency and is not affiliated with SAM.gov. SAM.gov registration is free.",
 };
 
 const tierTeasers = [
   {
-    name: "Free",
+    name: "Free ledger and checker",
     price: "$0",
-    line: "The honest start. Register directly at SAM.gov with our free preparation checklist.",
-    cta: "Start free",
-    href: "/free-checklist",
+    line: "Bounded-sample federal award ledger by NAICS and contractor, plus an eligibility evidence checker where unknown never passes.",
+    cta: "Browse the ledger",
+    href: "/ledger",
   },
   {
-    name: "Starter",
-    price: "$39.99",
-    line: "A clear SAM.gov registration walkthrough for one business.",
-    cta: "Get Starter",
-    href: "/pricing",
+    name: "Evidence Packet",
+    price: "$499",
+    line: "One solicitation, concierge reviewed: pass, fail, or unknown per requirement with cited sources. One-time flat fee, no success fee.",
+    cta: "Start packet intake",
+    href: "/packet",
   },
   {
-    name: "Bid Kit",
-    price: "$79.99",
-    line: "5 Bid Kits. Understand up to five live opportunities before you submit.",
-    cta: "Get 5 Bid Kits",
-    href: "/pricing",
-  },
-  {
-    name: "Growth",
-    price: "$149",
-    line: "10 Bid Kits for the business that is actively bidding.",
-    cta: "Get 10 Bid Kits",
-    href: "/pricing",
-  },
-  {
-    name: "Annual Pro",
-    price: "$499.99",
-    line: "10 Bid Kits plus training to build a repeatable contracting process.",
-    cta: "Choose Pro",
-    href: "/pricing",
-  },
-  {
-    name: "All Access",
-    price: "$1,499",
-    line: "20 Bid Kits across 24 months. For businesses bidding consistently.",
-    cta: "Choose All Access",
+    name: "Monitoring",
+    price: "$79/mo",
+    line: "Registration expiry, recompete signals, and new award alerts by NAICS and agency, watched monthly.",
+    cta: "See pricing",
     href: "/pricing",
   },
 ];
@@ -55,19 +35,31 @@ const tierTeasers = [
 const stats = [
   {
     value: "$793B",
-    label: "Federal contract spend, FY2025 (GAO)",
+    label: "Federal contract obligations, FY2025",
+    source: "GAO Snapshot of Government-Wide Contracting, FY2025",
+    sourceUrl:
+      "https://www.gao.gov/blog/snapshot-government-wide-contracting-fy-2025-interactive-dashboard",
   },
   {
     value: "$183.5B",
-    label: "Awarded to small businesses, FY2024 (SBA scorecard)",
+    label: "Prime contracts awarded to small businesses, FY2024",
+    source: "SBA FY2024 Small Business Procurement Scorecard",
+    sourceUrl:
+      "https://legacy.sba.gov/sites/default/files/2025-07/FY24%20Scorecard%20-%20Small%20Business%20Factsheet%20-%20v1%20-%20508.pdf",
   },
   {
     value: "$94B",
-    label: "Small-business subcontracts, FY2025 (approx., SBA scorecard)",
+    label: "Small-business subcontracts, FY2025 (approx.)",
+    source:
+      "Derived from SBA FY2025 scorecard: about $273B combined prime and subcontracts minus $179B prime",
+    sourceUrl:
+      "https://legacy.sba.gov/article/2026/06/25/sba-releases-fy25-scorecard-small-business-contracting",
   },
   {
     value: "674,000+",
-    label: "Entities registered in SAM.gov (GSA)",
+    label: "Active SAM.gov entity registrations (GSA, June 2023)",
+    source: "GSA SAM.gov by the Numbers",
+    sourceUrl: "https://www.gsa.gov/system/files/SAMgov%20by%20the%20Numbers.pdf",
   },
 ];
 
@@ -95,6 +87,8 @@ const trustItems = [
 ];
 
 export default function HomePage() {
+  // First-party page view, no cookies. Fire-and-forget.
+  logEvent("homepage_view", "/", null);
   return (
     <div>
       {/* Hero */}
@@ -104,25 +98,25 @@ export default function HomePage() {
             Honest government contracting guidance
           </p>
           <h1 className="mt-4 max-w-3xl text-4xl font-extrabold leading-tight sm:text-5xl">
-            From zero to contract-ready.
+            Every bid decision comes with receipts.
           </h1>
           <p className="mt-5 max-w-2xl text-lg text-slate-200">
-            SAM.gov registration is free, and we will tell you how to do it on your own.
-            If you would rather not work through it alone, we sell the shortcut:
-            step-by-step training, bid kits, and written guidance for US small businesses.
+            SAM.gov registration is free, and free help is available through APEX
+            Accelerators. BidReceipt sells evidence: a free award ledger and checker,
+            a flat-fee evidence packet per solicitation, and monthly monitoring.
           </p>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">
             <Link
-              href="/free-checklist"
+              href="/ledger"
               className="rounded-lg bg-[#c8a24a] px-6 py-3 text-center text-sm font-bold text-[#0f3d2e] hover:bg-[#b8913f]"
             >
-              Get the free SAM.gov checklist
+              Browse the free ledger
             </Link>
             <Link
               href="/pricing"
               className="rounded-lg px-6 py-3 text-center text-sm font-semibold text-white ring-1 ring-white/60 hover:bg-white/10"
             >
-              Compare plans
+              See pricing
             </Link>
           </div>
         </div>
@@ -230,11 +224,11 @@ export default function HomePage() {
       <section className="bg-slate-50">
         <div className="mx-auto max-w-6xl px-4 py-14">
           <h2 className="text-2xl font-bold text-slate-900 sm:text-3xl">
-            Pick the level of guidance you want
+            Start free, pay for evidence
           </h2>
           <p className="mt-3 max-w-3xl text-slate-600">
-            Every paid plan is a one-time payment with no auto-renewal. Each purchase
-            covers one business.
+            The packet is a one-time flat fee. Monitoring is monthly and renews until
+            cancelled. No success fees, ever.
           </p>
           <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {tierTeasers.map((tier) => (
@@ -270,6 +264,17 @@ export default function HomePage() {
               <div key={stat.label}>
                 <p className="text-4xl font-extrabold text-[#c8a24a]">{stat.value}</p>
                 <p className="mt-2 text-sm text-slate-200">{stat.label}</p>
+                <p className="mt-1 text-xs text-slate-400">
+                  Source:{" "}
+                  <a
+                    href={stat.sourceUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="underline hover:text-slate-200"
+                  >
+                    {stat.source}
+                  </a>
+                </p>
               </div>
             ))}
           </div>
@@ -295,10 +300,11 @@ export default function HomePage() {
             ))}
           </div>
           <p className="mt-6 text-sm text-slate-600">
-            ContractReady is an independent private education and guidance service. We
-            are not affiliated with SAM.gov or any government agency, and we cannot
-            guarantee registration approval, bid acceptance, contract awards, revenue, or
-            business results.
+            BidReceipt is an independent private service. We are not a government
+            agency and are not affiliated with SAM.gov or any government agency.
+            Eligibility output is evidence, not a determination. Flat fees only, no
+            success fees, and no guarantee of registration, eligibility, award,
+            earnings, or business results.
           </p>
         </div>
       </section>
@@ -307,12 +313,11 @@ export default function HomePage() {
       <section className="bg-slate-50">
         <div className="mx-auto max-w-3xl px-4 py-16 text-center">
           <h2 className="text-3xl font-extrabold text-slate-900">
-            Start free. Upgrade only if you want a guide.
+            Start free. Pay only for evidence.
           </h2>
           <p className="mt-4 text-slate-600">
-            The free checklist walks you through preparing for SAM.gov registration. The
-            paid plans add training, bid kits, and written guidance. Same honest rules
-            either way.
+            The ledger and checker are free. The packet and monitoring add human
+            review and monthly watching. Same honest rules either way.
           </p>
           <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
             <Link
@@ -325,7 +330,7 @@ export default function HomePage() {
               href="/pricing"
               className="rounded-lg bg-white px-6 py-3 text-sm font-semibold text-[#0f3d2e] ring-1 ring-[#0f3d2e] hover:bg-slate-50"
             >
-              Compare plans
+              See pricing
             </Link>
           </div>
         </div>

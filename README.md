@@ -1,15 +1,15 @@
-# ContractReady
+# BidReceipt
 
-**From zero to contract-ready.** An honest membership platform that guides US small businesses through SAM.gov registration, finding bids, and submitting their first government contract bid.
+**Every bid decision comes with receipts.** A free federal award ledger and eligibility evidence checker for US small businesses, a flat-fee evidence packet per solicitation ($499 one-time, concierge), and monitoring ($79/month). Legacy training tiers remain in the codebase for existing purchasers.
 
-SAM.gov registration is free. ContractReady sells the shortcut: step-by-step training, done-for-you bid kits, and written guidance.
+BidReceipt is not a government agency and is not affiliated with SAM.gov. SAM.gov registration is free, and free help is available through APEX Accelerators. Eligibility output is evidence, not a determination. Flat fees only, no success fees, and no earnings, win, or award claims.
 
 ## Stack
 
 - Next.js 15 (App Router, TypeScript) + Tailwind CSS v4
 - Clerk for authentication
 - Neon Postgres + Drizzle ORM
-- Stripe Checkout (test mode, one-time payments; renewals are manual by design)
+- Stripe Checkout (TEST mode only; packet is one-time, monitoring is a monthly subscription; checkout returns a friendly 503 when Stripe env vars are missing)
 
 ## Quick start
 
@@ -24,7 +24,8 @@ npm run dev          # http://localhost:3000
 
 ## Project layout
 
-- `src/app/` marketing pages (`/`, `/how-it-works`, `/pricing`, `/faq`, `/free-checklist`), legal drafts (`/legal/*`), member area (`/dashboard`, `/admin`), API routes (`/api/*`)
+- `src/app/` marketing pages (`/`, `/ledger`, `/checker`, `/packet`, `/pricing`, `/how-it-works`, `/faq`, `/free-checklist`), legal drafts (`/legal/*`), member area (`/dashboard`, `/admin`), API routes (`/api/*`)
+- `bidreceipt/data/awards.json` bounded USAspending sample read by the ledger pages
 - `src/content/` lesson content (structured TypeScript, gated by tier) and tier outlines
 - `src/components/` shared UI
 - `src/lib/` tier definitions, Stripe helpers, DB access
@@ -47,4 +48,4 @@ npm run dev          # http://localhost:3000
 - Never ask for, store, or use a customer's SAM.gov or Login.gov credentials.
 - No win, award, revenue, or profit claims anywhere. No testimonials implying typical results.
 - No government affiliation claims. The footer disclosure ships on every page.
-- One-time payments only. No auto-renewal.
+- Flat fees only. No success fees. The evidence packet is one-time; monitoring renews monthly until cancelled; legacy plans do not auto-renew.

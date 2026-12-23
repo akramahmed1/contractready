@@ -1,8 +1,9 @@
 import Link from "next/link";
 import type { Metadata } from "next";
+import { logEvent } from "@/lib/analytics";
 
 export const metadata: Metadata = {
-  title: "How it works | ContractReady",
+  title: "How it works | BidReceipt",
   description:
     "The end-to-end journey: start free or pick a plan, register on SAM.gov with guidance, find federal, state, and subcontract opportunities, and use bid kits to submit correctly.",
 };
@@ -35,6 +36,8 @@ const stages = [
 ];
 
 export default function HowItWorksPage() {
+  // First-party page view, no cookies. Fire-and-forget.
+  logEvent("how_it_works_view", "/how-it-works", null);
   return (
     <div>
       {/* Hero */}

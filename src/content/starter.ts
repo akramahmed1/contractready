@@ -12,6 +12,13 @@ export const STARTER_LESSONS: Lesson[] = [
     estMinutes: 20,
     summary:
       "The complete picture of SAM.gov entity registration before you begin: what it does, what it does not do, the free path, the 10 to 12 business day timeline, the yearly renewal, the two-point registration rule, and UEI basics.",
+    furtherWatching: [
+      {
+        title: "Validating Your Entity in SAM.gov",
+        url: "https://www.youtube.com/watch?v=56NQ77JX5yo",
+        source: "U.S. General Services Administration",
+      },
+    ],
     blocks: [
       { type: "h2", text: "The one-paragraph version" },
       {
@@ -204,6 +211,8 @@ export const STARTER_LESSONS: Lesson[] = [
     estMinutes: 35,
     summary:
       "A step-by-step walkthrough of SAM.gov entity registration: Login.gov sign-in, entity validation, core data, assertions, representations and certifications, points of contact, and submission, with notes on what to expect at each stage.",
+    videoUrl: "/walkthroughs/video2-sam-registration.mp4",
+    videoLabel: "Video walkthrough: SAM.gov entity registration, start to finish",
     blocks: [
       { type: "h2", text: "Before you begin" },
       {
@@ -540,7 +549,7 @@ export const STARTER_LESSONS: Lesson[] = [
     tier: "starter",
     estMinutes: 25,
     summary:
-      "How LLC formation works at the state Secretary of State, the typical steps in order, what the state fees cover, and what ContractReady does and does not do for you.",
+      "How LLC formation works at the state Secretary of State, the typical steps in order, what the state fees cover, and what BidReceipt does and does not do for you.",
     blocks: [
       { type: "h2", text: "Where formation actually happens" },
       {
@@ -572,9 +581,9 @@ export const STARTER_LESSONS: Lesson[] = [
       {
         type: "callout",
         style: "warn",
-        text: "State formation fees are paid by the customer to the state, not to us. ContractReady does not file anything on your behalf, collect state fees, or act as your registered agent. When you file, you pay the Secretary of State directly through the state's own filing system.",
+        text: "State formation fees are paid by the customer to the state, not to us. BidReceipt does not file anything on your behalf, collect state fees, or act as your registered agent. When you file, you pay the Secretary of State directly through the state's own filing system.",
       },
-      { type: "h2", text: "What ContractReady does and does not do" },
+      { type: "h2", text: "What BidReceipt does and does not do" },
       {
         type: "ul",
         items: [

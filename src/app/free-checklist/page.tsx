@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
+import { logEvent } from "@/lib/analytics";
 import ChecklistForm from "@/components/marketing/ChecklistForm";
 
 export const metadata: Metadata = {
-  title: "Free SAM.gov registration checklist | ContractReady",
+  title: "Free SAM.gov registration checklist | BidReceipt",
   description:
     "Download the free SAM.gov registration preparation checklist: the documents, information, and steps to get your entity registration right the first time.",
 };
@@ -27,6 +28,8 @@ const covers = [
 ];
 
 export default function FreeChecklistPage() {
+  // First-party page view, no cookies. Fire-and-forget.
+  logEvent("free_checklist_view", "/free-checklist", null);
   return (
     <div>
       <section className="bg-[#0f3d2e] text-white">

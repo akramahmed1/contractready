@@ -3,10 +3,11 @@ import { auth } from "@clerk/nextjs/server";
 import { UserButton } from "@clerk/nextjs";
 
 const links = [
-  { href: "/how-it-works", label: "How it works" },
+  { href: "/ledger", label: "Ledger" },
+  { href: "/checker", label: "Checker" },
+  { href: "/packet", label: "Evidence packet" },
   { href: "/pricing", label: "Pricing" },
   { href: "/faq", label: "FAQ" },
-  { href: "/free-checklist", label: "Free checklist" },
 ];
 
 export default async function Header() {
@@ -17,7 +18,7 @@ export default async function Header() {
     <header className="border-b border-slate-200 bg-white">
       <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-4">
         <Link href="/" className="text-xl font-extrabold tracking-tight text-[#0f3d2e]">
-          ContractReady
+          BidReceipt
         </Link>
         <nav className="hidden items-center gap-6 text-sm font-medium text-slate-700 md:flex">
           {links.map((l) => (

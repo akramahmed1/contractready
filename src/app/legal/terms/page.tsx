@@ -1,12 +1,15 @@
 import type { Metadata } from "next";
+import { logEvent } from "@/lib/analytics";
 
 export const metadata: Metadata = {
-  title: "Terms of Service (Draft) | ContractReady",
+  title: "Terms of Service (Draft) | BidReceipt",
   description:
-    "Draft Terms of Service for ContractReady. Requires attorney review before launch.",
+    "Draft Terms of Service for BidReceipt. Requires attorney review before launch.",
 };
 
 export default function TermsPage() {
+  // First-party page view, no cookies. Fire-and-forget.
+  logEvent("legal_view", "/legal/terms", null, { doc: "terms" });
   return (
     <div>
       <section className="mx-auto max-w-4xl px-4 py-12">
@@ -18,8 +21,9 @@ export default function TermsPage() {
             Draft. Requires attorney review before launch.
           </p>
           <p className="mt-1 text-sm text-amber-800">
-            This document is an internal draft and is not legally binding until reviewed
-            and approved by a licensed attorney.
+            This document is an internal draft. It is not in effect, and no
+            payments are being accepted, until it has been reviewed and approved
+            by a licensed attorney.
           </p>
         </div>
 
@@ -28,15 +32,15 @@ export default function TermsPage() {
         </h1>
         <p className="mt-3 text-sm text-slate-500">
           Last updated: [EFFECTIVE DATE]. Provided by [COMPANY LEGAL NAME]
-          (&ldquo;ContractReady,&rdquo; &ldquo;we,&rdquo; &ldquo;us,&rdquo; or
+          (&ldquo;BidReceipt,&rdquo; &ldquo;we,&rdquo; &ldquo;us,&rdquo; or
           &ldquo;our&rdquo;).
         </p>
 
         <div className="prose-slate mt-8 space-y-8 text-slate-700">
           <section>
-            <h2 className="text-xl font-bold text-slate-900">1. What ContractReady is</h2>
+            <h2 className="text-xl font-bold text-slate-900">1. What BidReceipt is</h2>
             <p className="mt-2 leading-relaxed">
-              ContractReady is an independent private education and guidance service
+              BidReceipt is an independent private education and guidance service
               that helps US small businesses understand and participate in government
               contracting. We provide training materials, templates, checklists,
               opportunity-matching education, and written guidance through a member
@@ -162,7 +166,7 @@ export default function TermsPage() {
               credentials, and we will never access, request, store, or use them. We do
               not create or control your accounts, complete attestations on your behalf,
               or submit anything in your name. If anyone claiming to represent
-              ContractReady asks for your credentials, do not provide them and report it
+              BidReceipt asks for your credentials, do not provide them and report it
               to us immediately.
             </p>
           </section>
@@ -249,7 +253,7 @@ export default function TermsPage() {
               14. Limitation of liability
             </h2>
             <p className="mt-2 leading-relaxed">
-              To the maximum extent permitted by law, ContractReady and its owners,
+              To the maximum extent permitted by law, BidReceipt and its owners,
               employees, and contractors are not liable for indirect, incidental,
               special, consequential, or punitive damages, or for lost revenue, lost
               profits, or lost business opportunities, arising from your use of the
@@ -261,7 +265,7 @@ export default function TermsPage() {
           <section>
             <h2 className="text-xl font-bold text-slate-900">15. Indemnification</h2>
             <p className="mt-2 leading-relaxed">
-              You agree to indemnify and hold harmless ContractReady and its owners,
+              You agree to indemnify and hold harmless BidReceipt and its owners,
               employees, and contractors from claims, damages, and expenses (including
               reasonable attorneys&apos; fees) arising from your misuse of the service,
               your submissions to government agencies, or your violation of these Terms
