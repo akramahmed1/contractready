@@ -5,9 +5,9 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 
 export const metadata: Metadata = {
-  title: "ContractReady | From zero to contract-ready",
+  title: "BidReceipt | Every bid decision comes with receipts",
   description:
-    "Honest, step-by-step guidance for US small businesses: SAM.gov registration, finding bids, and submitting your first government contract bid. SAM.gov registration is free; we sell the shortcut.",
+    "Free federal award ledger and eligibility evidence checker for US small businesses, plus a flat-fee evidence packet per solicitation. BidReceipt is not a government agency and is not affiliated with SAM.gov. SAM.gov registration is free.",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

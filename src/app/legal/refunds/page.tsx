@@ -1,13 +1,16 @@
 import Link from "next/link";
 import type { Metadata } from "next";
+import { logEvent } from "@/lib/analytics";
 
 export const metadata: Metadata = {
-  title: "Refund Policy (Draft) | ContractReady",
+  title: "Refund Policy (Draft) | BidReceipt",
   description:
-    "Draft Refund Policy for ContractReady: 14-day money-back guarantee on paid digital plans. Requires attorney review before launch.",
+    "Draft Refund Policy for BidReceipt: 14-day money-back guarantee on paid digital plans. Requires attorney review before launch.",
 };
 
 export default function RefundsPage() {
+  // First-party page view, no cookies. Fire-and-forget.
+  logEvent("legal_view", "/legal/refunds", null, { doc: "refunds" });
   return (
     <div>
       <section className="mx-auto max-w-4xl px-4 py-12">
@@ -19,8 +22,9 @@ export default function RefundsPage() {
             Draft. Requires attorney review before launch.
           </p>
           <p className="mt-1 text-sm text-amber-800">
-            This document is an internal draft and is not legally binding until reviewed
-            and approved by a licensed attorney.
+            This document is an internal draft. It is not in effect, and no
+            payments are being accepted, until it has been reviewed and approved
+            by a licensed attorney.
           </p>
         </div>
 
@@ -29,7 +33,7 @@ export default function RefundsPage() {
         </h1>
         <p className="mt-3 text-sm text-slate-500">
           Last updated: [EFFECTIVE DATE]. Provided by [COMPANY LEGAL NAME]
-          (&ldquo;ContractReady&rdquo;).
+          (&ldquo;BidReceipt&rdquo;).
         </p>
 
         <div className="mt-8 space-y-8 text-slate-700">
@@ -59,6 +63,20 @@ export default function RefundsPage() {
               <li>
                 The refund request must be received within 14 calendar days of the
                 original purchase date.
+              </li>
+              <li>
+                No refund is available once any template has been downloaded. Our
+                templates are digital products: once downloaded, they cannot be
+                returned.
+              </li>
+              <li>
+                No refund is available once you have accessed more than 50% of the
+                lessons included in your plan.
+              </li>
+              <li>
+                No refund is available once a Bid Kit request has been submitted.
+                Preparing a Bid Kit is performed service work that begins when your
+                request is received.
               </li>
               <li>
                 Each purchase is eligible for one refund. If you repurchase the same

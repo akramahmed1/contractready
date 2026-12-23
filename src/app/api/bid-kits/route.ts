@@ -4,7 +4,8 @@ import { asc, eq } from "drizzle-orm";
 import { getDb } from "@/lib/db";
 import { bidKitRequests } from "@/db/schema";
 import { getBidKitAllowance, validateBidKitInput } from "@/lib/bidkits";
-import { checkRateLimit } from "@/lib/ratelimit";
+import { checkWindowRateLimit } from "@/lib/ratelimit";
+import { logEventWait } from "@/lib/analytics";
 
 export async function GET() {
   const { userId } = await auth();
@@ -39,7 +40,8 @@ export async function POST(req: Request) {
     return NextResponse.json({ error: "Please sign in to continue." }, { status: 401 });
   }
 
-  if (!checkRateLimit(`bid-kits:${userId}`, 10, 60_000)) {
+  const rl = await checkWindowRateLimit({ key: `bid-kits:${userId}`, max: 10, windowMs: 60_000 });
+  if (!rl.allowed) {
     return NextResponse.json(
       { error: "Too many requests. Please wait a minute and try again." },
       { status: 429 }
@@ -50,9 +52,10 @@ export async function POST(req: Request) {
     const body = (await req.json().catch(() => null)) as {
       solicitationTitle?: unknown;
       solicitationUrl?: unknown;
+      solicitationDueDate?: unknown;
     } | null;
 
-    const validated = validateBidKitInput(body?.solicitationTitle, body?.solicitationUrl);
+    const validated = validateBidKitInput(body?.solicitationTitle, body?.solicitationUrl, body?.solicitationDueDate);
     if ("error" in validated) {
       return NextResponse.json({ error: validated.error }, { status: 400 });
     }
@@ -71,11 +74,28 @@ export async function POST(req: Request) {
     }
 
     const db = getDb();
+    await logEventWait("bid_kit_requested", "/api/bid-kits", userId);
     await db.insert(bidKitRequests).values({
       userId,
       solicitationTitle: validated.title,
       solicitationUrl: validated.url,
+      solicitationDueDate: validated.dueDate,
     });
+    try {
+      const { sendEmail, bidKitReceivedEmail, getUserEmail } = await import("@/lib/email");
+      const { formatLongYMD, promisedByYMD } = await import("@/lib/sla");
+      const email = await getUserEmail(userId);
+      if (email) {
+        await sendEmail({
+          to: email,
+          userId,
+          type: "bidkit_received",
+          template: bidKitReceivedEmail(validated.title, formatLongYMD(promisedByYMD(new Date()))),
+        });
+      }
+    } catch (err) {
+      console.error("bid-kit received email failed", err);
+    }
 
     const updated = await getBidKitAllowance(userId);
     return NextResponse.json({

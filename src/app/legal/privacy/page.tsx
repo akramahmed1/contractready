@@ -1,12 +1,15 @@
 import type { Metadata } from "next";
+import { logEvent } from "@/lib/analytics";
 
 export const metadata: Metadata = {
-  title: "Privacy Policy (Draft) | ContractReady",
+  title: "Privacy Policy (Draft) | BidReceipt",
   description:
-    "Draft Privacy Policy for ContractReady. Requires attorney review before launch.",
+    "Draft Privacy Policy for BidReceipt. Requires attorney review before launch.",
 };
 
 export default function PrivacyPage() {
+  // First-party page view, no cookies. Fire-and-forget.
+  logEvent("legal_view", "/legal/privacy", null, { doc: "privacy" });
   return (
     <div>
       <section className="mx-auto max-w-4xl px-4 py-12">
@@ -18,8 +21,9 @@ export default function PrivacyPage() {
             Draft. Requires attorney review before launch.
           </p>
           <p className="mt-1 text-sm text-amber-800">
-            This document is an internal draft and is not legally binding until reviewed
-            and approved by a licensed attorney.
+            This document is an internal draft. It is not in effect, and no
+            payments are being accepted, until it has been reviewed and approved
+            by a licensed attorney.
           </p>
         </div>
 
@@ -28,7 +32,7 @@ export default function PrivacyPage() {
         </h1>
         <p className="mt-3 text-sm text-slate-500">
           Last updated: [EFFECTIVE DATE]. Provided by [COMPANY LEGAL NAME]
-          (&ldquo;ContractReady,&rdquo; &ldquo;we,&rdquo; &ldquo;us,&rdquo; or
+          (&ldquo;BidReceipt,&rdquo; &ldquo;we,&rdquo; &ldquo;us,&rdquo; or
           &ldquo;our&rdquo;).
         </p>
 
@@ -100,8 +104,10 @@ export default function PrivacyPage() {
             <h2 className="text-xl font-bold text-slate-900">4. Cookies</h2>
             <p className="mt-2 leading-relaxed">
               We use a small set of cookies and similar technologies: strictly necessary
-              cookies that keep you signed in and remember your preferences, and basic
-              analytics that help us understand which pages are useful. You can control
+              cookies that keep you signed in and remember your preferences. Our
+              analytics are first-party and server-side: we log which pages and
+              lessons are viewed and which key actions are taken (such as starting
+              checkout), without cookies and without third-party trackers. You can control
               cookies through your browser settings, but blocking necessary cookies may
               prevent parts of the site from working.
             </p>
@@ -122,7 +128,7 @@ export default function PrivacyPage() {
               <li>
                 <strong className="text-slate-900">Legal requirements:</strong> when
                 required by law, court order, or valid legal process, or to protect the
-                rights, safety, or property of ContractReady or others.
+                rights, safety, or property of BidReceipt or others.
               </li>
               <li>
                 <strong className="text-slate-900">Business transfers:</strong> if the
@@ -145,7 +151,9 @@ export default function PrivacyPage() {
               We keep your account and purchase records for as long as your account is
               active and for a reasonable period afterward to meet legal, tax, and
               accounting obligations. Marketing email lists are deleted when you
-              unsubscribe. You may request deletion of your account data as described
+              unsubscribe. First-party analytics events (page views and actions, no
+              cookies, no third-party trackers) are kept for up to 24 months and then
+              deleted automatically. You may request deletion of your account data as described
               below, subject to records we are required to keep.
             </p>
           </section>
@@ -174,7 +182,7 @@ export default function PrivacyPage() {
           <section>
             <h2 className="text-xl font-bold text-slate-900">9. Children</h2>
             <p className="mt-2 leading-relaxed">
-              ContractReady is intended for business use by adults. We do not knowingly
+              BidReceipt is intended for business use by adults. We do not knowingly
               collect personal information from children under 13. If we learn that we
               have collected such information, we will delete it.
             </p>
